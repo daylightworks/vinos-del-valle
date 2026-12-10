@@ -1,0 +1,335 @@
+/* Vinos del Valle de Guadalupe — estilos mobile-first */
+:root {
+  --wine: #3b1720;
+  --wine-2: #57232d;
+  --cream: #f5f0e7;
+  --paper: #fbf8f1;
+  --gold: #c7a56b;
+  --ink: #28211e;
+  --muted: #766d65;
+  --line: #e4dbcd;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+.site-header { min-height: 76px; padding: 14px 5.5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--paper); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--wine); font: 600 14px var(--serif); letter-spacing: .12em; }
+.brand-mark { color: var(--gold); font-size: 25px; }
+.brand small { display: block; margin-top: 3px; font: 600 8px var(--sans); letter-spacing: .19em; }
+.desktop-nav { display: none; gap: 28px; color: #5f554e; font-size: 13px; }
+.desktop-nav a:hover { color: var(--wine-2); }
+.header-cta { display: none; padding: 11px 17px; background: var(--wine); color: white; border-radius: 2px; font-size: 12px; }
+.hero { min-height: 610px; min-height: clamp(560px, 88svh, 760px); position: relative; display: flex; align-items: center; overflow: hidden; color: white; background: #34221f url("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=2000&q=85") center/cover; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,15,16,.83), rgba(38,21,18,.42) 68%, rgba(28,17,15,.22)); }
+.hero-content { position: relative; z-index: 1; width: min(760px, 100%); padding: clamp(56px, 8vh, 96px) clamp(24px, 8vw, 112px); }
+.eyebrow { margin: 0 0 16px; color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .24em; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.12; }
+h1 { margin-bottom: 22px; font-size: clamp(43px, 8vw, 76px); letter-spacing: -.035em; }
+h1 em, h2 em { color: var(--gold); font-weight: 500; }
+.hero-copy { max-width: 440px; margin-bottom: 28px; color: #eee7dd; font-size: 15px; }
+.button { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 13px 21px; font-size: 12px; font-weight: 700; letter-spacing: .04em; transition: transform .2s, background .2s; }
+.button:hover { transform: translateY(-2px); }
+.button-gold { background: var(--gold); color: #261a16; }
+.button-light { background: var(--cream); color: var(--wine); }
+.hero-note { margin: 19px 0 0; color: #e2d7ca; font-size: 11px; letter-spacing: .1em; }
+.hero-caption { position: absolute; right: 5%; bottom: 24px; z-index: 1; max-width: 90%; color: #e8ddcf; font-size: 9px; letter-spacing: .2em; text-align: right; }
+.section-wrap { width: min(1120px, 88%); margin: auto; }
+.intro { padding: 82px 0 76px; max-width: 760px; text-align: center; }
+.intro .eyebrow, .contact .eyebrow { color: #9a7744; }
+.intro h2, .section-heading h2, .limited h2, .contact h2 { margin-bottom: 17px; font-size: clamp(32px, 7vw, 48px); }
+.intro > p:not(.eyebrow) { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 14px; }
+.intro-rule { display: flex; align-items: center; gap: 16px; max-width: 190px; margin: 26px auto 17px; color: var(--gold); }
+.intro-rule:before, .intro-rule:after { content: ""; height: 1px; flex: 1; background: var(--line); }
+.intro .intro-small { font: italic 15px var(--serif); color: var(--wine); }
+.wine-section { padding: 74px 0 86px; background: var(--cream); }
+.section-heading { display: flex; flex-direction: column; gap: 8px; margin-bottom: 35px; }
+.section-heading .eyebrow { color: #9a7744; }
+.section-heading h2 { margin-bottom: 0; color: var(--wine); }
+.section-subtitle { color: var(--muted); font-size: 12px; }
+.wine-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.wine-card { overflow: hidden; background: var(--paper); border: 1px solid var(--line); }
+.wine-image { height: 205px; position: relative; background: #d7c8b3; overflow: hidden; }
+.wine-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.wine-card:hover .wine-image img { transform: scale(1.04); }
+.image-credit { position: absolute; right: 9px; bottom: 9px; left: 9px; z-index: 2; width: fit-content; max-width: calc(100% - 18px); padding: 4px 6px; background: rgba(36, 20, 25, .78); color: #fff; font-size: 9px; line-height: 1.4; }
+.image-credit a { text-decoration: underline; text-underline-offset: 2px; }
+.wine-number { position: absolute; top: 13px; left: 14px; display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: white; background: rgba(48,23,24,.5); font: 13px var(--serif); }
+.wine-info { padding: 21px 21px 22px; }
+.wine-type { margin-bottom: 7px; color: #9a7744; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.wine-info h3 { margin-bottom: 9px; color: var(--wine); font: 600 23px/1.18 var(--serif); }
+.wine-info p { min-height: 62px; margin-bottom: 16px; color: var(--muted); font-size: 12px; }
+.wine-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.price { color: var(--wine); font: 600 21px var(--serif); }
+.price small { display: block; color: var(--muted); font: 9px var(--sans); }
+.wine-order { padding: 9px 11px; border: 1px solid var(--wine); color: var(--wine); font-size: 10px; font-weight: 700; }
+.wine-order:hover { background: var(--wine); color: white; }
+.limited { width: 100%; max-width: none; padding: 66px 8%; display: flex; align-items: center; justify-content: space-between; gap: 35px; background: var(--wine); color: var(--cream); }
+.limited-copy { max-width: 600px; }
+.limited h2 { color: white; }
+.limited-copy > p:not(.eyebrow) { max-width: 540px; margin-bottom: 25px; color: #e3d5cb; font-size: 13px; }
+.limited-stamp { display: none; width: 165px; height: 165px; flex-shrink: 0; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); align-items: center; justify-content: center; flex-direction: column; transform: rotate(-12deg); text-align: center; letter-spacing: .15em; font-size: 8px; }
+.limited-stamp strong { font: 600 24px var(--serif); letter-spacing: .05em; }
+.details { padding: 65px 0; display: grid; grid-template-columns: 1fr; gap: 30px; text-align: center; }
+.detail-icon { color: #a78551; font-size: 28px; }
+.detail-item h3 { margin: 8px 0; color: var(--wine); font: 600 19px var(--serif); }
+.detail-item p { max-width: 250px; margin: auto; color: var(--muted); font-size: 12px; }
+.contact { padding: 72px 6%; background: #eae1d3; text-align: center; }
+.contact h2 { color: var(--wine); }
+.contact > p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
+.contact .button { margin: 13px 0 15px; }
+.contact small { display: block; color: var(--muted); font-size: 10px; }
+.whatsapp-icon { width: 18px; height: 18px; display: block; flex-shrink: 0; fill: currentColor; }
+.floating-whatsapp .whatsapp-icon { width: 29px; height: 29px; }
+.site-footer { padding: 35px 7% 30px; background: #241419; color: #d8c9bc; text-align: center; }
+.footer-brand { color: var(--gold); font: 600 13px var(--serif); letter-spacing: .15em; }
+.site-footer p { max-width: 620px; margin: 13px auto 0; font-size: 10px; }
+.site-footer .footer-legal { color: #ad9c91; }
+.site-footer > span { display: block; margin-top: 22px; color: #9b8980; font-size: 9px; }
+.floating-whatsapp { position: fixed; right: 17px; bottom: 17px; z-index: 10; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #287b55; color: white; box-shadow: 0 5px 18px #0003; font-size: 25px; }
+@media (min-width: 650px) {
+  .site-header { padding-inline: 6%; }
+  .desktop-nav { display: flex; }
+  .header-cta { display: inline-block; }
+  .hero { min-height: 680px; min-height: clamp(620px, 82svh, 820px); }
+  .hero-content { padding-left: 10%; }
+  .wine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .wine-image { height: 230px; }
+  .section-heading { flex-direction: row; align-items: end; justify-content: space-between; }
+  .limited-stamp { display: flex; }
+  .details { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1000px) {
+  .site-header { min-height: 88px; }
+  .hero { min-height: 740px; min-height: clamp(680px, 82svh, 920px); background-position: center 54%; }
+  .hero-content { width: min(1120px, 100%); padding-left: max(8%, calc((100vw - 1120px)/2)); }
+  h1 { font-size: clamp(60px, 6.2vw, 88px); }
+  .wine-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
+  .wine-image { height: 245px; }
+  .limited { padding: 78px max(8%, calc((100vw - 1120px)/2)); }
+  .details { padding-block: 80px; }
+}
+@media (max-width: 480px) {
+  .hero { min-height: 580px; min-height: max(580px, 88svh); background-position: 58% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(30,15,16,.82), rgba(38,21,18,.58) 75%, rgba(28,17,15,.4)); }
+  .hero-content { padding: 56px 24px 84px; }
+  .eyebrow { font-size: 9px; letter-spacing: .18em; }
+  h1 { font-size: clamp(42px, 12vw, 58px); }
+  .hero-copy { max-width: 34ch; font-size: 14px; }
+  .hero-caption { right: 24px; bottom: 16px; max-width: calc(100% - 48px); font-size: 8px; letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* Precio de referencia tachado + precio especial */
+.price-block { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.reference-price { color: #8b8178; font-size: 11px; text-decoration: line-through; text-decoration-thickness: 1px; }
+.price-block .price { color: var(--wine); font: 700 23px var(--serif); }
+.price-block .price small { display: block; color: var(--muted); font: 9px var(--sans); }
+.saving { display: inline-block; margin-top: 4px; padding: 3px 7px; background: #e8efe4; color: #385c38; font-size: 9px; font-weight: 700; letter-spacing: .04em; }
+.wine-bottom { align-items: flex-end; }
+
+/* Oferta protagonista: descuento visible desde la imagen y precio */
+.wine-image { position: relative; }
+.discount-ribbon {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  z-index: 2;
+  padding: 9px 12px;
+  background: #8e2635;
+  color: #fff9ef;
+  border: 1px solid rgba(255,255,255,.7);
+  box-shadow: 0 3px 12px rgba(28, 10, 13, .25);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.wine-info { padding: 20px 20px 22px; }
+.wine-bottom {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 13px;
+}
+.price-block {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "reference reference saving"
+    "sale sale saving"
+    "caption caption saving";
+  align-items: center;
+  column-gap: 9px;
+  row-gap: 1px;
+  padding: 12px 13px;
+  background: #f0e7d9;
+  border-left: 4px solid #9a2938;
+}
+.reference-price { grid-area: reference; font-size: 12px; }
+.price-block .price {
+  grid-area: sale;
+  color: #762332;
+  font: 700 32px/1.1 var(--serif);
+}
+.price-block .price small {
+  grid-area: caption;
+  margin-top: 3px;
+  color: #65564e;
+  font: 10px var(--sans);
+}
+.saving {
+  grid-area: saving;
+  align-self: center;
+  margin: 0;
+  padding: 8px 9px;
+  background: #762332;
+  color: #fff8ed;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+}
+.wine-order {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 43px;
+  background: var(--wine);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.wine-order:hover { background: var(--wine-2); }
+@media (min-width: 650px) {
+  .wine-bottom { flex-direction: column; }
+}
+
+
+/* Promoción adicional por compra de 3 botellas o más */
+.multi-promo {
+  padding: 28px 6%;
+  background: #e9dfd0;
+  border-top: 1px solid #d8c8b2;
+  border-bottom: 1px solid #d8c8b2;
+}
+.multi-promo-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.multi-promo-kicker {
+  display: inline-block;
+  flex-shrink: 0;
+  color: #8c6b3e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.multi-promo-copy { flex: 1; }
+.multi-promo-copy h2 {
+  margin: 0 0 7px;
+  color: var(--wine);
+  font: 600 clamp(22px, 3vw, 30px)/1.15 var(--serif);
+}
+.multi-promo-copy p {
+  margin: 0 0 5px;
+  color: #453832;
+  font-size: 14px;
+}
+.multi-promo-copy p strong { color: #8e2635; font-weight: 800; }
+.multi-promo-copy small { color: #74675d; font-size: 10px; }
+.multi-promo-seal {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--wine);
+  color: #fff5e7;
+  transform: rotate(7deg);
+}
+.multi-promo-seal strong { font: 700 29px/1 var(--serif); }
+.multi-promo-seal span { margin-top: 3px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+@media (max-width: 650px) {
+  .multi-promo { padding: 23px 6%; }
+  .multi-promo-inner { display: grid; grid-template-columns: 1fr 72px; gap: 8px 12px; }
+  .multi-promo-kicker { grid-column: 1 / -1; }
+  .multi-promo-copy h2 { font-size: 23px; }
+  .multi-promo-copy p { font-size: 12px; line-height: 1.5; }
+  .multi-promo-copy small { display: block; font-size: 9px; line-height: 1.45; }
+  .multi-promo-seal { grid-column: 2; grid-row: 2; width: 70px; height: 70px; }
+  .multi-promo-seal strong { font-size: 23px; }
+  .multi-promo-seal span { font-size: 8px; }
+}
+
+
+/* Recordatorio de la promoción al terminar el catálogo */
+.multi-promo-reminder {
+  margin-top: 34px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  background: var(--wine);
+  color: var(--cream);
+  border: 1px solid #75424a;
+}
+.reminder-copy { max-width: 680px; }
+.reminder-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.reminder-copy h3 {
+  margin: 0 0 7px;
+  color: #fff7ec;
+  font: 600 clamp(21px, 3vw, 29px)/1.2 var(--serif);
+}
+.reminder-copy h3 strong { color: var(--gold); }
+.reminder-copy p {
+  margin: 0;
+  color: #e4d8cc;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.reminder-link {
+  min-height: 44px;
+  padding: 12px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  background: var(--gold);
+  color: #2c1b16;
+  font-size: 11px;
+  font-weight: 800;
+}
+.reminder-link:hover { background: #d6b77f; }
+@media (max-width: 650px) {
+  .multi-promo-reminder {
+    margin-top: 25px;
+    padding: 20px 17px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .reminder-link { width: 100%; }
+}

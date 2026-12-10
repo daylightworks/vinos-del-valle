@@ -19,7 +19,7 @@ const wines = [
     name: "Cabernet Sauvignon, Zinfandel & Primitivo",
     type: "Tinto · Ensamble",
     description: "Una mezcla de perfil intenso y expresivo, ideal para acompañar sabores robustos.",
-    price: 249,
+    price: 239,
     referencePrice: 439,
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Ripe_Zinfandel_grapes_in_Dry_Creek_Valley-8958.jpg/960px-Ripe_Zinfandel_grapes_in_Dry_Creek_Valley-8958.jpg",
     imageAlt: "Uvas maduras de Zinfandel en un viñedo",
